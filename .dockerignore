@@ -1,0 +1,24 @@
+# Secrets & local databases
+.env
+*.env
+db.sqlite3
+
+# Git & CI/CD
+.git
+.gitignore
+Jenkinsfile
+
+# Docker & Deployment configs
+Dockerfile
+docker-compose.yml
+Procfile
+nginx/
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Documentation
+README.md
