@@ -1,7 +1,8 @@
 services:
  nginx-proxy:
   build: ./nginx
-  image: nginx-django-notes-image
+  # image: nginx-django-notes-image
+  image: ghcr.io/rumman99/django-notes-app-dockerized/nginx-django-notes-image:latest
   container_name: nginx-proxy-django-notes
   ports: 
    - "80:80"
@@ -13,7 +14,8 @@ services:
 
  django-backend:
   build: ./
-  image: django-notes-backend-image
+  # image: django-notes-backend-image
+  image: ghcr.io/rumman99/django-notes-app-dockerized/django-notes-backend-image:latest
   container_name: django-notes-backend
   command: sh -c "python manage.py migrate --no-input && gunicorn notesapp.wsgi --bind 0.0.0.0:8000"
   ports:
