@@ -1,30 +1,50 @@
-# Simple Notes App for TWS Community
-This is a simple notes app built with React and Django.
+# Simple Notes App
+
+A simple notes app built with React and Django, containerized with Docker Compose.
+
+## Services
+
+| Service | Description | Port |
+|---|---|---|
+| `nginx-proxy` | Nginx reverse proxy | 80 |
+| `django-backend` | Django app served by Gunicorn | 8000 |
+| `mysql-db` | MySQL database | 3306 |
 
 ## Requirements
-1. Python 3.9
-2. Node.js
-3. React
 
-## Installation
-1. Clone the repository
-```
-git clone https://github.com/LondheShubham153/django-notes-app.git
-```
+- Git
+- Docker with Docker Compose
 
-2. Build the app
-```
-docker build -t notes-app .
-```
+Nginx, Python and MySQL run in containers, so you don't need to install them on your machine.
 
-3. Run the app
-```
-docker run -d -p 8000:8000 notes-app:latest
-```
+## Run locally
 
-## Nginx
+1. Clone the repository:
 
-Install Nginx reverse proxy to make this application available
+   ```bash
+   git clone https://github.com/rumman99/django-notes-app-dockerized.git
+   cd django-notes-app-dockerized
+   ```
 
-`sudo apt-get update`
-`sudo apt install nginx`
+2. Create a `.env` file in the project root or use from this project .env file. Use the variable names that `settings.py` reads, for example:
+
+   ```env
+   DB_NAME=notes_db
+   DB_USER=root
+   DB_PASSWORD=root
+   DB_HOST=mysql-db
+   DB_PORT=3306
+   ```
+
+3. Build and start the containers:
+
+   ```bash
+   docker compose up -d --build
+   ```
+
+4. Open http://localhost:8000/
+
+Database migrations run automatically when the backend starts.
+
+## Public images
+customized Ngnix and Django Backend Images are stored in this projects GitHub Container Registry. Log in with a personal access token (classic) that has `write:packages`, then build and push:
