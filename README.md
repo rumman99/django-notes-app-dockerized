@@ -47,4 +47,4 @@ Nginx, Python and MySQL run in containers, so you don't need to install them on 
 Database migrations run automatically when the backend starts.
 
 ## Public images
-customized Ngnix and Django Backend Images are stored in this projects GitHub Container Registry. Log in with a personal access token (classic) that has `write:packages`, then build and push:
+customized Ngnix and Django Backend Images are stored in this projects GitHub Container Registry.
